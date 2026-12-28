@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="it"><head><meta charset="utf-8"><base href="./"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#070a12"><link rel="icon" href="icona.png"><title>Roma-Lazio, Stadio Olimpico</title>
 <meta name="description" content="Il derby di Roma. Scegli la tua squadra e trova il tuo posto. Concept non ufficiale di Forty Eight.">
 <meta property="og:title" content="Roma-Lazio, Stadio Olimpico"><meta property="og:description" content="Scegli la tua squadra, trova il tuo posto."><meta property="og:type" content="website"><meta property="og:image" content="https://alessandrodeploiable.github.io/stadio-olimpico/anteprima.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="stile.css?v=9"></head>
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="stile.css?v=10"></head>
 <body data-vista="attesa" data-modo="attesa">
 <canvas id="scena" aria-label="Lo Stadio Olimpico in tre dimensioni"></canvas><div id="buio" aria-hidden="true"></div>
 
-<header><button id="casa" aria-label="Ricomincia il film"><img id="cStemma" alt="" hidden><b id="cNome">Roma-Lazio</b><span id="cQuando">18 aprile 2027</span></button><div><button id="cambia" hidden>Cambia squadra</button><button id="suono" aria-pressed="false">Suono</button></div></header>
+<header><button id="casa" aria-label="Ricomincia il film"><img id="cStemma" alt="" hidden><b id="cNome">Roma-Lazio</b><span id="cQuando">18 aprile 2027</span></button><div><button id="suono" aria-pressed="false">Suono</button></div><nav id="tappe" aria-label="Tappe"><button data-t="1">Posto</button><button data-t="3">Maglia</button><button data-t="4">Biglietto</button></nav></header>
 
 <section id="titolo" class="v" aria-label="Scegli la tua squadra"><div class="parole"><button data-p="roma" aria-label="Roma"><i>ROMA</i></button><button data-p="lazio" aria-label="Lazio"><i>LAZIO</i></button></div><p id="quando"><b>Domenica 18 aprile 2027</b><span>Stadio Olimpico</span></p><p id="come"></p></section>
 
@@ -18,26 +18,28 @@
   <div class="passi"><div class="passo" role="group" aria-label="Fila"><span>Fila</span><button data-h="-1" aria-label="Fila più in basso"><svg viewBox="0 0 20 20"><path d="M4 10h12"/></svg></button><b id="rFila"></b><button data-h="1" aria-label="Fila più in alto"><svg viewBox="0 0 20 20"><path d="M4 10h12M10 4v12"/></svg></button></div>
   <div class="passo" role="group" aria-label="Quanti posti"><span>Posti</span><button data-n="-1" aria-label="Un posto in meno"><svg viewBox="0 0 20 20"><path d="M4 10h12"/></svg></button><b id="rQuanti"></b><button data-n="1" aria-label="Un posto in più"><svg viewBox="0 0 20 20"><path d="M4 10h12M10 4v12"/></svg></button></div></div>
   <button class="pieno" id="siediti"><span>Siediti qui</span><em id="rPrezzo"></em></button><p id="rUno"></p></div>
- <nav id="settori" aria-label="Settori"></nav>
+ <p id="aiuto"></p><nav id="settori" aria-label="Settori"></nav>
  <canvas id="disco" tabindex="0" role="slider" aria-label="Spicchio" aria-valuemin="1" aria-valuemax="78"></canvas></section>
 <div id="cartello" aria-hidden="true"></div>
 
 <section id="posto" class="v" aria-label="Il tuo posto"><div class="dove"><h2 id="pZona"></h2><p>Spicchio <b id="pNum"></b></p><p id="pPosto"></p></div>
  <div class="az"><button class="testo" id="altro">Cambia posto</button><button class="pieno" id="prendi"><span>Lo prendo</span><em id="pPrezzo"></em></button></div></section>
 
-<section id="maglia" class="v" aria-label="La maglia">
- <div class="scritta"><input id="mNome" type="text" maxlength="12" placeholder="NOME" aria-label="Nome sulla maglia" autocomplete="off" spellcheck="false"><input id="mNum" type="text" inputmode="numeric" maxlength="2" placeholder="10" aria-label="Numero sulla maglia" autocomplete="off"></div>
- <p id="mCosa"></p><div id="taglie" role="radiogroup" aria-label="Taglia"></div>
- <div class="az"><button class="testo" id="mNo">Solo il posto</button><button class="pieno" id="mSi"><span>Prendi la maglia</span><em>100 €</em></button></div></section>
+<section id="maglia" class="v" aria-label="La maglia"><div class="foglio"><h2 id="mCosa"></h2>
+ <label class="riga"><span>Nome</span><input id="mNome" type="text" maxlength="12" placeholder="Il tuo" autocomplete="off" spellcheck="false" enterkeyhint="done"></label>
+ <label class="riga"><span>Numero</span><input id="mNum" type="text" inputmode="numeric" maxlength="2" placeholder="10" autocomplete="off" enterkeyhint="done"></label>
+ <div class="riga"><span>Taglia</span><div id="taglie" role="radiogroup" aria-label="Taglia"></div></div>
+ <button class="pieno" id="mSi"><span>Prendi la maglia</span><em>100 €</em></button><p class="somma"><span>Totale con i posti</span><b id="mTot"></b></p></div>
+ <div class="az"><button class="testo" id="mGira">Gira la maglia</button><button class="testo" id="mNo">Solo il posto</button></div></section>
 
 <section id="spicchio" class="v" aria-label="Il tuo biglietto"><div id="telo"><div><canvas id="carta" width="1080" height="1620"></canvas></div></div><div class="tira"><h2 id="sTit"></h2><button class="pieno" id="alza"><span>Accendi lo stadio</span></button><button class="testo" id="sSalva">Salva il biglietto</button></div></section>
 
 <section id="fine" class="v" aria-label="Il derby è acceso"><div class="parole" aria-hidden="true"><b data-p="roma"><i>ROMA</i></b><b data-p="lazio"><i>LAZIO</i></b></div>
- <div class="az"><button class="testo" id="fSalva">Salva il biglietto</button><button class="testo" id="fCal">Calendario</button><button class="testo" id="fRifai">Da capo</button><button class="pieno" id="sfida"><span></span></button></div><p id="fDove"></p></section>
+ <div class="az"><button class="testo" id="fManda">Manda i posti</button><button class="testo" id="fCal">Calendario</button><button class="testo" id="fRifai">Da capo</button><button class="pieno" id="fSalva"><span>Salva il biglietto</span></button></div><p id="fDove"></p></section>
 
 <i id="nastro" aria-hidden="true"></i>
 <div id="avviso" role="status"></div>
 <p id="legale">Concept non ufficiale di Forty Eight. Prezzi e posti dimostrativi, orario della partita da confermare. <a href="crediti.html">Crediti</a></p>
 <div id="gira" role="status"><b>Gira il telefono</b></div>
 <div id="car" aria-hidden="true"><canvas id="cerchio" width="640" height="440"></canvas></div>
-<noscript>Per questa esperienza serve JavaScript.</noscript><script type="module" src="app.js?v=9"></script></body></html>
+<noscript>Per questa esperienza serve JavaScript.</noscript><script type="module" src="app.js?v=10"></script></body></html>
