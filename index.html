@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#070a12"><link rel="icon" href="icona.png"><title>Roma-Lazio, Stadio Olimpico</title>
+<meta name="description" content="Il derby di Roma. Scegli la tua squadra e trova il tuo posto. Concept non ufficiale di Forty Eight.">
+<meta property="og:title" content="Roma-Lazio, Stadio Olimpico"><meta property="og:description" content="Scegli la tua squadra, trova il tuo posto."><meta property="og:type" content="website"><meta property="og:image" content="https://alessandrodeploiable.github.io/stadio-olimpico/anteprima.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="stile.css?v=4"></head>
+<body data-vista="attesa" data-modo="attesa">
+<canvas id="scena" aria-label="Lo Stadio Olimpico in tre dimensioni"></canvas><div id="buio" aria-hidden="true"></div>
+
+<header><button id="casa" aria-label="Ricomincia il film"><img id="cStemma" alt="" hidden><b id="cNome">Roma-Lazio</b><span id="cQuando">18 aprile 2027</span></button><div><button id="cambia" hidden>Cambia squadra</button><button id="suono" aria-pressed="false">Suono</button></div></header>
+
+<section id="titolo" class="v" aria-label="Scegli la tua squadra"><div class="parole"><button data-p="roma" aria-label="Roma"><i>ROMA</i></button><button data-p="lazio" aria-label="Lazio"><i>LAZIO</i></button></div><p id="quando"><b>Domenica 18 aprile 2027</b><span>Stadio Olimpico</span></p><p id="come"></p></section>
+
+<section id="ruota" class="v" aria-label="Scegli il posto">
+ <div class="dove"><div class="nume"><b id="rNum"></b></div><div><h2 id="rZona"></h2><p id="rPosto"></p></div></div>
+ <figure><canvas id="ante" width="560" height="640" aria-label="La vista da qui"></canvas></figure>
+ <div class="altezza" role="group" aria-label="Altezza"><button data-h="1" aria-label="Più in alto"><svg viewBox="0 0 20 20"><path d="M4 13l6-6 6 6"/></svg></button><i><u></u></i><button data-h="-1" aria-label="Più in basso"><svg viewBox="0 0 20 20"><path d="M4 7l6 6 6-6"/></svg></button></div>
+ <canvas id="disco" tabindex="0" role="slider" aria-label="Spicchio" aria-valuemin="1" aria-valuemax="78"></canvas>
+ <div class="az"><div class="quanti" role="group" aria-label="Quanti posti"><button data-n="-1" aria-label="Un posto in meno">−</button><b id="rQuanti"></b><button data-n="1" aria-label="Un posto in più">+</button></div><button class="pieno" id="siediti"><span>Siediti qui</span><em id="rPrezzo"></em></button></div></section>
+
+<section id="posto" class="v" aria-label="Il tuo posto"><div class="dove"><div class="nume"><b id="pNum"></b></div><div><h2 id="pZona"></h2><p id="pPosto"></p></div></div>
+ <div class="az"><button class="testo" id="altro">Cambia posto</button><button class="pieno" id="prendi"><span>Lo prendo</span><em id="pPrezzo"></em></button></div></section>
+
+<section id="maglia" class="v" aria-label="La maglia">
+ <div class="scritta"><input id="mNome" type="text" maxlength="12" placeholder="NOME" aria-label="Nome sulla maglia" autocomplete="off" spellcheck="false"><input id="mNum" type="text" inputmode="numeric" maxlength="2" placeholder="10" aria-label="Numero sulla maglia" autocomplete="off"></div>
+ <p id="mCosa"></p><div id="taglie" role="radiogroup" aria-label="Taglia"></div>
+ <div class="az"><button class="testo" id="mNo">Solo il posto</button><button class="pieno" id="mSi"><span>Prendi la maglia</span><em>100 €</em></button></div></section>
+
+<section id="spicchio" class="v" aria-label="Il tuo spicchio"><div id="telo"><canvas id="carta" width="1080" height="1920"></canvas></div><div class="tira"><h2 id="sTit"></h2><button class="pieno" id="alza"><span>Mettilo nel tetto</span></button></div></section>
+
+<section id="fine" class="v" aria-label="Il derby è acceso"><div class="parole" aria-hidden="true"><b data-p="roma"><i>ROMA</i></b><b data-p="lazio"><i>LAZIO</i></b></div>
+ <div class="az"><button class="testo" id="fSalva">Salva lo spicchio</button><button class="testo" id="fCal">Calendario</button><button class="testo" id="fRifai">Da capo</button><button class="pieno" id="sfida"><span></span></button></div><p id="fDove"></p></section>
+
+<i id="nastro" aria-hidden="true"></i>
+<div id="avviso" role="status"></div>
+<p id="legale">Concept non ufficiale di Forty Eight. Prezzi e posti dimostrativi, orario della partita da confermare. <a href="crediti.html">Crediti</a></p>
+<div id="gira" role="status"><b>Gira il telefono</b></div>
+<div id="car" aria-hidden="true"><canvas id="cerchio" width="640" height="440"></canvas></div>
+<noscript>Per questa esperienza serve JavaScript.</noscript><script type="module" src="app.js?v=4"></script></body></html>
