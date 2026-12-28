@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex"><meta name="theme-color" content="#070a12"><link rel="icon" href="icona.png"><title>Roma-Lazio, Stadio Olimpico</title>
 <meta name="description" content="Il derby di Roma. Scegli la tua squadra e trova il tuo posto. Concept non ufficiale di Forty Eight.">
 <meta property="og:title" content="Roma-Lazio, Stadio Olimpico"><meta property="og:description" content="Scegli la tua squadra, trova il tuo posto."><meta property="og:type" content="website"><meta property="og:image" content="https://alessandrodeploiable.github.io/stadio-olimpico/anteprima.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="stile.css?v=6"></head>
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="stile.css?v=7"></head>
 <body data-vista="attesa" data-modo="attesa">
 <canvas id="scena" aria-label="Lo Stadio Olimpico in tre dimensioni"></canvas><div id="buio" aria-hidden="true"></div>
 
@@ -12,13 +12,17 @@
 <section id="titolo" class="v" aria-label="Scegli la tua squadra"><div class="parole"><button data-p="roma" aria-label="Roma"><i>ROMA</i></button><button data-p="lazio" aria-label="Lazio"><i>LAZIO</i></button></div><p id="quando"><b>Domenica 18 aprile 2027</b><span>Stadio Olimpico</span></p><p id="come"></p></section>
 
 <section id="ruota" class="v" aria-label="Scegli il posto">
- <div class="dove"><div class="nume"><b id="rNum"></b></div><div><h2 id="rZona"></h2><p id="rPosto"></p></div></div>
- <figure><canvas id="ante" width="560" height="640" aria-label="La vista da qui"></canvas></figure>
- <div class="altezza" role="group" aria-label="Altezza"><button data-h="1" aria-label="Più in alto"><svg viewBox="0 0 20 20"><path d="M4 13l6-6 6 6"/></svg></button><i><u></u></i><button data-h="-1" aria-label="Più in basso"><svg viewBox="0 0 20 20"><path d="M4 7l6 6 6-6"/></svg></button></div>
- <canvas id="disco" tabindex="0" role="slider" aria-label="Spicchio" aria-valuemin="1" aria-valuemax="78"></canvas>
- <div class="az"><div class="quanti" role="group" aria-label="Quanti posti"><button data-n="-1" aria-label="Un posto in meno">−</button><b id="rQuanti"></b><button data-n="1" aria-label="Un posto in più">+</button></div><button class="pieno" id="siediti"><span>Siediti qui</span><em id="rPrezzo"></em></button></div></section>
+ <div id="segno" aria-hidden="true"></div>
+ <div class="dove"><h2 id="rZona"></h2><p>Spicchio <b id="rNum"></b></p><p id="rPosto"></p></div>
+ <div class="az"><button id="vista" aria-label="Siediti qui"><canvas id="ante" width="680" height="400"></canvas><span>La vista da qui</span></button>
+  <div class="passi"><div class="passo" role="group" aria-label="Fila"><span>Fila</span><button data-h="-1" aria-label="Fila più in basso"><svg viewBox="0 0 20 20"><path d="M4 10h12"/></svg></button><b id="rFila"></b><button data-h="1" aria-label="Fila più in alto"><svg viewBox="0 0 20 20"><path d="M4 10h12M10 4v12"/></svg></button></div>
+  <div class="passo" role="group" aria-label="Quanti posti"><span>Posti</span><button data-n="-1" aria-label="Un posto in meno"><svg viewBox="0 0 20 20"><path d="M4 10h12"/></svg></button><b id="rQuanti"></b><button data-n="1" aria-label="Un posto in più"><svg viewBox="0 0 20 20"><path d="M4 10h12M10 4v12"/></svg></button></div></div>
+  <button class="pieno" id="siediti"><span>Siediti qui</span><em id="rPrezzo"></em></button><p id="rUno"></p></div>
+ <nav id="settori" aria-label="Settori"></nav>
+ <canvas id="disco" tabindex="0" role="slider" aria-label="Spicchio" aria-valuemin="1" aria-valuemax="78"></canvas></section>
+<div id="cartello" aria-hidden="true"></div>
 
-<section id="posto" class="v" aria-label="Il tuo posto"><div class="dove"><div class="nume"><b id="pNum"></b></div><div><h2 id="pZona"></h2><p id="pPosto"></p></div></div>
+<section id="posto" class="v" aria-label="Il tuo posto"><div class="dove"><h2 id="pZona"></h2><p>Spicchio <b id="pNum"></b></p><p id="pPosto"></p></div>
  <div class="az"><button class="testo" id="altro">Cambia posto</button><button class="pieno" id="prendi"><span>Lo prendo</span><em id="pPrezzo"></em></button></div></section>
 
 <section id="maglia" class="v" aria-label="La maglia">
@@ -36,4 +40,4 @@
 <p id="legale">Concept non ufficiale di Forty Eight. Prezzi e posti dimostrativi, orario della partita da confermare. <a href="crediti.html">Crediti</a></p>
 <div id="gira" role="status"><b>Gira il telefono</b></div>
 <div id="car" aria-hidden="true"><canvas id="cerchio" width="640" height="440"></canvas></div>
-<noscript>Per questa esperienza serve JavaScript.</noscript><script type="module" src="app.js?v=6"></script></body></html>
+<noscript>Per questa esperienza serve JavaScript.</noscript><script type="module" src="app.js?v=7"></script></body></html>
